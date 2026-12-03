@@ -3,6 +3,11 @@ package adventofcode;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.stream.Collectors;
+
+enum CustomSortOrder {
+        r, v, b, g, y, o
+}
 
 public class Day2 {
     public static void main(String[] args) throws IOException {
@@ -13,6 +18,8 @@ public class Day2 {
         input = input.strip();
 
         part1(input);
+
+        part2(input);
     }
 
     private static void part1(String input){
@@ -47,5 +54,15 @@ public class Day2 {
         }
 
         System.out.println(result);
+    }
+
+    private static void part2(String input){
+        String sortedInput = input.chars().mapToObj(i -> (char) i)
+                .map(x -> CustomSortOrder.valueOf(String.valueOf(x)))
+                .sorted()
+                .map(String::valueOf)
+                .collect(Collectors.joining());
+
+        part1(sortedInput);
     }
 }
